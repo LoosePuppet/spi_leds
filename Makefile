@@ -1,0 +1,1 @@
+obj-$(CONFIG_SPI_LED_DRIVER) += spi-led.o
