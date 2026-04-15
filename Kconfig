@@ -1,0 +1,5 @@
+config SPI_LED_DRIVER
+    tristate "spi_led_driver"
+    default n
+    help
+        This options enables a simple platform driver for spi connected leds
