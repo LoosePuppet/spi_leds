@@ -48,7 +48,7 @@ static ssize_t spi_fread(struct file *flip, char __user *user_buffer, size_t siz
     else
         ldev->bit = 1;
     
-    ldev->data = (ldev->data+ldev->bit) << 1;
+    ldev->data = (ldev->data << 1) + ldev->bit;
     struct spi_transfer tr = {
         .tx_buf = &ldev->data,
         .rx_buf = &rx,
@@ -79,7 +79,7 @@ static int spi_probe(struct spi_device *spi)
     struct spi_led_dev *ldev;
     ldev= kzalloc(sizeof(*ldev), GFP_KERNEL);
     ldev->spi = spi;
-    ldev->data = 0x50;
+    ldev->data = 0x55;
     ldev->bit = 1;
     dev_set_drvdata(&spi->dev, ldev);
 
